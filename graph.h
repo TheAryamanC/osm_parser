@@ -19,7 +19,7 @@ class graph
 private:
   vector<long long>    Vertices;
   map<long long, int>  Vertex2Index;
-  vector<map<int, double>> Edges;
+  vector<map<long long, double>> Edges;
   int EdgeCount;
   int _LookupVertex(long long v) const;
 

@@ -71,7 +71,7 @@ public:
         return false;
       }
       else {
-        return p1.first > p2.second;
+        return p1.first > p2.first;
       }
    }
 };
@@ -85,15 +85,12 @@ vector<long long> Dijkstra(graph& G, long long startV, map<long long, double>& d
   priority_queue<pair<long long, double>, vector<pair<long long, double>>, prioritize> unvisitedQueue;
   // Keep track of which nodes are visited
   set<long long> visited_check;
-  // Set all distances of other vertices to infinite, initialize predecessor and push into priority queue
+  // Initialize all distances to infinite and predecessors to -1
   for (long long v : G.getVertices()) {
-    if (v != startV) {
-      distances[v] = INF;
-      unvisitedQueue.push(make_pair(v, distances[v]));
-      predecessors[v] = -1;
-    }
+    distances[v] = INF;
+    predecessors[v] = -1;
   }
-  // Set start vertex distance, set predecessor and push into priority queue
+  // Set start vertex distance to 0 and add it to priority queue
   distances[startV] = 0;
   unvisitedQueue.push(make_pair(startV, distances[startV]));
   predecessors[startV] = -1;
@@ -225,11 +222,12 @@ void navigate(Buildings& buildings, Nodes& nodes, Footways& footways, graph& g) 
 
   // Using Dijstra's to find the shortest path from first to second building
   long long startV = NODEIDS;
+  long long DestV = NODEIDD;
+
   map<long long, double> distances;
   map<long long, long long> predecessors;
   auto dijkstra_nodes = Dijkstra(g, startV, distances, predecessors);
   cout << "Shortest weighted path:" << endl;
-  long long DestV = NODEIDD;
 
   // If distance to second building is infinite, it is unreachable 
   if (distances[DestV] == INF) {

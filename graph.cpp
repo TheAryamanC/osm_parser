@@ -44,7 +44,7 @@ bool graph::addVertex(long long v) {
     // add vertex & create map corresponding to edges
     this->Vertices.push_back(v);
     this->Vertex2Index[v] = this->NumVertices() - 1;
-    map<int, double> empty_map_for_v;
+    map<long long, double> empty_map_for_v;
     this->Edges.push_back(empty_map_for_v);
     return true;
 }
